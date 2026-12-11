@@ -1,0 +1,183 @@
+{
+  "feature_names": [
+    "pH_CaCl2",
+    "pH_H2O",
+    "EC",
+    "OC",
+    "CaCO3",
+    "P",
+    "N",
+    "K",
+    "Elev",
+    "LC0_Desc_Bareland",
+    "LC0_Desc_Cropland",
+    "LC0_Desc_Grassland",
+    "LC0_Desc_Shrubland",
+    "LC0_Desc_Water",
+    "LC0_Desc_Wetlands",
+    "LC0_Desc_Woodland"
+  ],
+  "numerical_features": [
+    "pH_CaCl2",
+    "pH_H2O",
+    "EC",
+    "OC",
+    "CaCO3",
+    "P",
+    "N",
+    "K",
+    "Elev"
+  ],
+  "categorical_features": [
+    "LC0_Desc"
+  ],
+  "categorical_categories": {
+    "LC0_Desc": [
+      "Artificial land",
+      "Bareland",
+      "Cropland",
+      "Grassland",
+      "Shrubland",
+      "Water",
+      "Wetlands",
+      "Woodland"
+    ]
+  },
+  "medians": {
+    "pH_CaCl2": 5.8,
+    "pH_H2O": 6.29,
+    "EC": 13.99,
+    "OC": 21.7,
+    "CaCO3": 5.0,
+    "P": 18.9,
+    "N": 2.0,
+    "K": 153.2,
+    "Elev": 265.0
+  },
+  "modes": {
+    "LC0_Desc": "Cropland"
+  },
+  "iqr_bounds": {
+    "pH_CaCl2": [
+      0.6000000000000005,
+      11.0
+    ],
+    "pH_H2O": [
+      1.5749999999999997,
+      11.055
+    ],
+    "EC": [
+      -10.799999999999999,
+      39.599999999999994
+    ],
+    "OC": [
+      -31.300000000000004,
+      87.10000000000001
+    ],
+    "CaCO3": [
+      -13.5,
+      30.5
+    ],
+    "P": [
+      -29.300000000000004,
+      75.5
+    ],
+    "N": [
+      -1.8499999999999994,
+      6.549999999999999
+    ],
+    "K": [
+      -181.24999999999997,
+      527.15
+    ],
+    "Elev": [
+      -693.5,
+      1486.5
+    ]
+  },
+  "class_mapping": {
+    "0": "Low Fertility",
+    "1": "Moderate Fertility",
+    "2": "High Fertility"
+  },
+  "cluster_tier_map": {
+    "1": "Low Soil Quality",
+    "0": "Moderate Soil Quality",
+    "2": "High Soil Quality"
+  },
+  "feature_descriptions": {
+    "pH_CaCl2": {
+      "label": "Soil pH (CaCl2)",
+      "unit": "pH",
+      "step": 0.1,
+      "min": 2.0,
+      "max": 10.5
+    },
+    "pH_H2O": {
+      "label": "Soil pH (H2O)",
+      "unit": "pH",
+      "step": 0.1,
+      "min": 2.5,
+      "max": 11.0
+    },
+    "EC": {
+      "label": "Electrical Conductivity (EC)",
+      "unit": "mS/m",
+      "step": 0.5,
+      "min": 0.0,
+      "max": 200.0
+    },
+    "OC": {
+      "label": "Organic Carbon (OC)",
+      "unit": "g/kg",
+      "step": 0.5,
+      "min": 0.0,
+      "max": 500.0
+    },
+    "CaCO3": {
+      "label": "Calcium Carbonate (CaCO3)",
+      "unit": "g/kg",
+      "step": 1.0,
+      "min": 0.0,
+      "max": 950.0
+    },
+    "P": {
+      "label": "Phosphorus (P)",
+      "unit": "mg/kg",
+      "step": 0.5,
+      "min": 0.0,
+      "max": 300.0
+    },
+    "N": {
+      "label": "Total Nitrogen (N)",
+      "unit": "g/kg",
+      "step": 0.1,
+      "min": 0.0,
+      "max": 50.0
+    },
+    "K": {
+      "label": "Extractable Potassium (K)",
+      "unit": "mg/kg",
+      "step": 1.0,
+      "min": 0.0,
+      "max": 2000.0
+    },
+    "Elev": {
+      "label": "Elevation",
+      "unit": "m",
+      "step": 5.0,
+      "min": -100.0,
+      "max": 3500.0
+    }
+  },
+  "smote_counts_before": {
+    "0": 5335,
+    "1": 5541,
+    "2": 4311
+  },
+  "smote_counts_after": {
+    "0": 5541,
+    "1": 5541,
+    "2": 5541
+  }
+}

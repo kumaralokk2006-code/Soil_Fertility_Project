@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Soil Quality & Fertility Predictor</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #1b6b4f;
+      --primary-dark: #134e39;
+      --accent: #2b5c8f;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce5df;
+      --low: #d95f02;
+      --mod: #1b9e77;
+      --high: #4f46e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #134e39, #1b6b4f 60%, #2b5c8f);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(19, 78, 57, 0.16);
+    }
+    header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 6px; }
+    header p { opacity: 0.92; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background: #edf5f1;
+      color: var(--primary-dark);
+      border: 1px solid #c5dfd2;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { background: #d8ece2; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .field span.unit {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 79, 0.14);
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
+    .result-box { display: flex; flex-direction: column; gap: 16px; }
+    .badge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-pill {
+      padding: 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-pill .kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .stat-pill .val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+    .prob-row { margin-bottom: 10px; }
+    .prob-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .contrib-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fafcfb;
+    }
+    .contrib-item .name { font-weight: 600; font-size: 0.9rem; }
+    .contrib-item .meta { font-size: 0.78rem; color: var(--muted); }
+    .contrib-item .score { font-weight: 700; color: var(--accent); font-size: 0.9rem; }
+    .placeholder { color: var(--muted); font-size: 0.92rem; text-align: center; padding: 36px 12px; }
+    .error-msg {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Intelligent Soil Quality Assessment &amp; Fertility Predictor</h1>
+      <p>Classical ML (Tuned LightGBM Classifier) + Unsupervised K-Means &amp; PCA Soil Tiering — LUCAS 2018 TopSoil</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Soil Laboratory &amp; Site Inputs</h2>
+        <div class="presets" id="presetContainer"></div>
+        <form id="soilForm">
+          <div class="form-grid" id="dynamicFields"></div>
+          <button type="submit" class="submit-btn">Assess Soil Quality &amp; Predict Fertility</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Prediction &amp; Interpretability</h2>
+        <div id="resultsPanel" class="result-box">
+          <div class="placeholder">
+            Adjust soil parameters or click a preset sample, then click <strong>Assess Soil Quality &amp; Predict Fertility</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let schemaCache = null;
+
+    async function loadSchema() {
+      const res = await fetch("/schema");
+      schemaCache = await res.json();
+      const fieldsEl = document.getElementById("dynamicFields");
+      fieldsEl.innerHTML = "";
+
+      schemaCache.numerical_features.forEach((feat) => {
+        const desc = schemaCache.feature_descriptions[feat] || {};
+        const defVal = Number(schemaCache.medians[feat]).toFixed(2);
+        const div = document.createElement("div");
+        div.className = "field";
+        div.innerHTML = `
+          <label for="input_${feat}">
+            ${desc.label || feat}
+            <span class="unit">(${desc.unit || ""})</span>
+          </label>
+          <input
+            type="number"
+            id="input_${feat}"
+            name="${feat}"
+            value="${defVal}"
+            step="${desc.step || 0.1}"
+            min="${desc.min ?? ""}"
+            max="${desc.max ?? ""}"
+            required
+          />
+        `;
+        fieldsEl.appendChild(div);
+      });
+
+      schemaCache.categorical_features.forEach((cat) => {
+        const div = document.createElement("div");
+        div.className = "field";
+        const options = (schemaCache.categorical_categories[cat] || [])
+          .map((opt) => `<option value="${opt}" ${opt === schemaCache.modes[cat] ? "selected" : ""}>${opt}</option>`)
+          .join("");
+        div.innerHTML = `
+          <label for="input_${cat}">Land Cover Class (${cat})</label>
+          <select id="input_${cat}" name="${cat}">${options}</select>
+        `;
+        fieldsEl.appendChild(div);
+      });
+
+      const presetsEl = document.getElementById("presetContainer");
+      presetsEl.innerHTML = "";
+      Object.entries(schemaCache.presets || {}).forEach(([key, preset]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn";
+        btn.textContent = preset.label;
+        btn.onclick = () => applyPreset(preset.values);
+        presetsEl.appendChild(btn);
+      });
+    }
+
+    function applyPreset(values) {
+      Object.entries(values).forEach(([k, v]) => {
+        const el = document.getElementById(`input_${k}`);
+        if (el) el.value = v;
+      });
+      document.getElementById("soilForm").requestSubmit();
+    }
+
+    function colorForFertility(label) {
+      if (label.includes("Low")) return "var(--low)";
+      if (label.includes("High")) return "var(--high)";
+      return "var(--mod)";
+    }
+
+    function renderResults(data) {
+      const panel = document.getElementById("resultsPanel");
+      const fertilityColor = colorForFertility(data.predicted_label);
+
+      const probBars = Object.entries(data.class_probabilities)
+        .map(([cls, prob]) => {
+          const pct = (prob * 100).toFixed(1);
+          return `
+            <div class="prob-row">
+              <div class="prob-header">
+                <span>${cls}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${pct}%; background: ${colorForFertility(cls)};"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const top3 = data.top_contributing_parameters
+        .map(
+          (item, idx) => `
+            <div class="contrib-item">
+              <div>
+                <div class="name">#${idx + 1} ${item.label}</div>
+                <div class="meta">
+                  Input: ${item.input_value} | Train Median: ${item.training_median} | Z-Score: ${item.z_score}
+                </div>
+              </div>
+              <div class="score">${item.model_importance_pct}% imp.</div>
+            </div>
+          `
+        )
+        .join("");
+
+      panel.innerHTML = `
+        <div class="badge-row">
+          <div class="stat-pill">
+            <div class="kicker">Predicted Fertility Class</div>
+            <div class="val" style="color: ${fertilityColor};">${data.predicted_label}</div>
+          </div>
+          <div class="stat-pill">
+            <div class="kicker">Unsupervised Quality Tier</div>
+            <div class="val">Cluster ${data.cluster_id}: ${data.cluster_tier}</div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 10px;">Class Probabilities</h3>
+          ${probBars}
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Top 3 Contributing Soil Parameters</h3>
+          ${top3}
+        </div>
+        <div class="meta" style="font-size: 0.8rem; color: var(--muted);">
+          PCA 2D Projection Coordinates: PC1 = ${data.pca_coordinates.PC1}, PC2 = ${data.pca_coordinates.PC2}
+        </div>
+      `;
+    }
+
+    document.getElementById("soilForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const payload = {};
+      for (const [k, v] of formData.entries()) {
+        payload[k] = schemaCache.numerical_features.includes(k) ? Number(v) : v;
+      }
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
+        renderResults(data);
+      } catch (err) {
+        document.getElementById("resultsPanel").innerHTML = `<div class="error-msg">${err.message}</div>`;
+      }
+    });
+
+    loadSchema();
+  </script>
+</body>
+</html>
